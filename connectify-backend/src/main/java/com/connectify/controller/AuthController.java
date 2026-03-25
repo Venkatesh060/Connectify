@@ -17,21 +17,13 @@ public class AuthController {
 
     private final AuthService authService;
 
-    /**
-     * POST /api/auth/login
-     * Body: { "email": "...", "password": "..." }
-     * Returns: JWT token + user profile
-     */
+
     @PostMapping("/login")
     public ApiResponse<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ApiResponse.ok("Login successful", authService.login(request));
     }
 
-    /**
-     * POST /api/auth/signup
-     * Body: { "username": "...", "email": "...", "password": "...", "bio": "..." }
-     * Returns: JWT token + user profile
-     */
+
     @PostMapping("/signup")
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<AuthResponse> signup(@Valid @RequestBody SignupRequest request) {

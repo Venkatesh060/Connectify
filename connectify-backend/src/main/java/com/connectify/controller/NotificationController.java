@@ -16,20 +16,14 @@ public class NotificationController {
 
     private final NotificationService notificationService;
 
-    /**
-     * GET /api/notifications
-     * Returns all notifications for the authenticated user, newest first.
-     */
+
     @GetMapping
     public ApiResponse<List<NotificationResponse>> getNotifications() {
         String userId = SecurityUtils.getCurrentUserId();
         return ApiResponse.ok(notificationService.getNotificationsForUser(userId));
     }
 
-    /**
-     * GET /api/notifications/unread-count
-     * Returns the count of unread notifications for the authenticated user.
-     */
+
     @GetMapping("/unread-count")
     public ApiResponse<Map<String, Long>> getUnreadCount() {
         String userId = SecurityUtils.getCurrentUserId();
@@ -37,10 +31,7 @@ public class NotificationController {
         return ApiResponse.ok(Map.of("unreadCount", count));
     }
 
-    /**
-     * PUT /api/notifications/mark-all-read
-     * Marks all notifications as read for the authenticated user.
-     */
+
     @PutMapping("/mark-all-read")
     public ApiResponse<Void> markAllRead() {
         String userId = SecurityUtils.getCurrentUserId();

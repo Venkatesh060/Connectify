@@ -18,10 +18,7 @@ public class CommentController {
 
     private final CommentService commentService;
 
-    /**
-     * POST /api/posts/{postId}/comments
-     * Adds a comment to the given post.
-     */
+
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public ApiResponse<CommentResponse> addComment(
@@ -32,19 +29,13 @@ public class CommentController {
         return ApiResponse.ok("Comment added", commentService.addComment(userId, postId, request));
     }
 
-    /**
-     * GET /api/posts/{postId}/comments
-     * Returns all comments for the given post, sorted oldest first.
-     */
+
     @GetMapping
     public ApiResponse<List<CommentResponse>> getComments(@PathVariable String postId) {
         return ApiResponse.ok(commentService.getCommentsForPost(postId));
     }
 
-    /**
-     * DELETE /api/posts/{postId}/comments/{commentId}
-     * Deletes a comment. Allowed for comment author or post owner.
-     */
+
     @DeleteMapping("/{commentId}")
     public ApiResponse<Void> deleteComment(
             @PathVariable String postId,

@@ -32,6 +32,7 @@ public class Notification {
     @Column(nullable = false, length = 20)
     private NotificationType type;
 
+    @Column(name = "is_read", nullable = false)
     @Builder.Default
     private boolean read = false;
 
